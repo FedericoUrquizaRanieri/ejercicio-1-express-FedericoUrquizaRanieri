@@ -1,6 +1,8 @@
 const express = require('express');
 const app = express();
 const path = require('path');
+let cont = 0;
+let mensajes = [];
 
 // Middleware
 app.use(express.json());
@@ -9,6 +11,7 @@ app.use('/static',express.static(path.join(__dirname, 'public')));
 
 // Rutas
 app.get('/', (req, res) => {
+  cont++;
   res.sendFile(path.join(__dirname, 'views', 'index.html'));
 });
 
@@ -18,6 +21,21 @@ app.get('/about', (req, res) => {
 
 app.get('/contact', (req, res) => {
   res.sendFile(path.join(__dirname, 'views', 'contact.html'));
+});
+
+app.get('/count', (req, res) => {
+  res.send(`
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <link rel="stylesheet" href="/static/css/styles.css">
+    </head>
+    <body>
+      <h1>Visitas: ${cont}</h1>
+      <a href="/count">Actualizar</a>
+    </body>
+    </html>
+  `);
 });
 
 app.get('/form', (req, res) => {
@@ -36,7 +54,42 @@ app.post('/form', (req, res) => {
   `);
 });
 
+app.get('/formPL', (req, res) => {
+  res.sendFile(path.join(__dirname, 'views', 'formPL.html'));
+});
 
+app.post('/formPL', (req, res) => {
+  const option = req.body.opcion;
+
+  res.send(`
+    <h1>Datos recibidos</h1>
+    <p>Lenguaje: ${option}</p>
+    <a href="/formPL">Volver</a>
+  `);
+});
+
+app.get('/formMSG', (req, res) => {
+  res.sendFile(path.join(__dirname, 'views', 'formMSG.html'));
+});
+
+// 👉 RECEPCIÓN DEL FORM
+app.post('/formMSG', (req, res) => {
+  const mensaje = req.body.msg;
+
+  mensajes.push(mensaje);
+
+  const lista = mensajes.map(m => `<li>${m}</li>`).join('');
+
+  res.send(`
+    <h1>Mensajes recibidos</h1>
+
+    <ul>
+      ${lista}
+    </ul>
+
+    <a href="/form">Volver</a>
+  `);
+});
 
 // Middleware básico para manejo de errores
 app.use((err, req, res, next) => {
