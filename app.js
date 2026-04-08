@@ -3,6 +3,7 @@ const app = express();
 const path = require('path');
 let cont = 0;
 let mensajes = [];
+let products = ["fent", "weed", "coke", "molly"];
 
 // Middleware
 app.use(express.json());
@@ -87,8 +88,16 @@ app.post('/formMSG', (req, res) => {
       ${lista}
     </ul>
 
-    <a href="/form">Volver</a>
+    <a href="/formMSG">Volver</a>
   `);
+});
+
+app.get('/prods', (req, res) => {
+  res.sendFile(path.join(__dirname, 'views', 'prods.html'));
+});
+
+app.get('/api/productos', (req, res) => {
+  res.json(products);
 });
 
 // Middleware básico para manejo de errores

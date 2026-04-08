@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Productos</title>
+</head>
+<body>
+
+  <h1>Lista de productos</h1>
+
+  <ul id="lista"></ul>
+
+  <script>
+    fetch('/api/productos')
+      .then(res => res.json())
+      .then(data => {
+        const lista = document.getElementById('lista');
+
+        data.forEach(prod => {
+          const li = document.createElement('li');
+          li.textContent = prod;
+          lista.appendChild(li);
+        });
+      })
+      .catch(err => console.error(err));
+  </script>
+
+</body>
+</html>
