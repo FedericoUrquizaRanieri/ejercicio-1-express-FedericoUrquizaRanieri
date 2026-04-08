@@ -7,9 +7,17 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use('/static',express.static(path.join(__dirname, 'public')));
 
-// Ruta raíz
+// Rutas
 app.get('/', (req, res) => {
-  res.send('Hola mundo!');
+  res.sendFile(path.join(__dirname, 'views', 'index.html'));
+});
+
+app.get('/about', (req, res) => {
+  res.sendFile(path.join(__dirname, 'views', 'about.html'));
+});
+
+app.get('/contact', (req, res) => {
+  res.sendFile(path.join(__dirname, 'views', 'contact.html'));
 });
 
 // Middleware básico para manejo de errores
