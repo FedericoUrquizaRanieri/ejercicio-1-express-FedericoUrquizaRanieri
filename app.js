@@ -1,9 +1,11 @@
 const express = require('express');
 const app = express();
+const path = require('path');
 
 // Middleware
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+app.use('/static',express.static(path.join(__dirname, 'public')));
 
 // Ruta raíz
 app.get('/', (req, res) => {
