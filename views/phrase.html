@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+  <h1>Enviar mensaje</h1>
+
+  <button id="miBoton">Obtener datos</button>
+
+  <h2 id="resultado"></h2>
+
+  <script>
+  const boton = document.getElementById('miBoton');
+
+  boton.addEventListener('click', () => {
+    fetch('/api/phrase')
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById('resultado').innerText = data.mensaje;
+      })
+      .catch(err => console.error(err));
+  });
+    </script>
+
+</body>
+</html>

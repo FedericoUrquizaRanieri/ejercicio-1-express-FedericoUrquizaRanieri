@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+  <h1>Enviar mensaje</h1>
+
+  <form id="miForm">
+    <input type="text" name="mensaje" placeholder="Escribí algo" required>
+    <button type="submit">Enviar</button>
+  </form>
+
+  <h2 id="resultado"></h2>
+
+  <script>
+    const form = document.getElementById('miForm');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault(); // 🚨 evita recarga
+
+      fetch('/api/form', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          mensaje: form.mensaje.value
+        })
+      })
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById('resultado').innerText = data.mensaje;
+      })
+      .catch(err => console.error(err));
+    });
+  </script>
+
+</body>
+</html>

@@ -100,6 +100,27 @@ app.get('/api/productos', (req, res) => {
   res.json(products);
 });
 
+app.get('/formFetch', (req, res) => {
+  res.sendFile(path.join(__dirname, 'views', 'formFetch.html'));
+});
+
+app.post('/api/form', (req, res) => {
+  res.json({
+    mensaje: `Mensaje recibido: ${req.body.mensaje}`
+  });
+});
+
+app.get('/phrase', (req, res) => {
+  res.sendFile(path.join(__dirname, 'views', 'phrase.html'));
+});
+
+app.get('/api/phrase', (req, res) => {
+  res.json({
+    mensaje: `chiqui tapia boton`
+  });
+});
+
+
 // Middleware básico para manejo de errores
 app.use((err, req, res, next) => {
   console.error(err.stack);
